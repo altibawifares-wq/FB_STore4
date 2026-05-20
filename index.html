@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر FB | لملابس قراند المهكرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #080710;
+            --card-bg: #0f0e1a;
+            --primary-color: #8a2be2;
+            --secondary-color: #00f0ff;
+            --warning-color: #ff0055;
+            --text-color: #ffffff;
+            --text-muted: #a0a0b0;
+            --neon-glow: radial-gradient(circle at 50% 50%, #1a0b36 0%, #080710 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--neon-glow);
+            background-attachment: fixed;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* شاشة إنترو */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .glitch-logo {
+            font-size: 70px;
+            font-weight: 900;
+            color: #fff;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: glitchMain 3s infinite;
+        }
+        .glitch-logo span { color: var(--secondary-color); }
+
+        .glitch-logo::before, .glitch-logo::after {
+            content: "متجر FB";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .glitch-logo::before {
+            left: 3px;
+            text-shadow: -3px 0 #ff0055;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitchAnim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-logo::after {
+            left: -3px;
+            text-shadow: -3px 0 #00f0ff;
+            clip: rect(85px, 450px, 140px, 0);
+            animation: glitchAnim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchAnim {
+            0% { clip: rect(15px, 9999px, 66px, 0); }
+            10% { clip: rect(34px, 9999px, 55px, 0); }
+            20% { clip: rect(81px, 9999px, 19px, 0); }
+            30% { clip: rect(63px, 9999px, 92px, 0); }
+            40% { clip: rect(12px, 9999px, 43px, 0); }
+            50% { clip: rect(94px, 9999px, 12px, 0); }
+            60% { clip: rect(26px, 9999px, 78px, 0); }
+            70% { clip: rect(45px, 9999px, 13px, 0); }
+            80% { clip: rect(88px, 9999px, 54px, 0); }
+            90% { clip: rect(11px, 9999px, 91px, 0); }
+            100% { clip: rect(72px, 9999px, 34px, 0); }
+        }
+
+        @keyframes glitchAnim2 {
+            0% { clip: rect(76px, 9999px, 11px, 0); }
+            10% { clip: rect(22px, 9999px, 94px, 0); }
+            20% { clip: rect(54px, 9999px, 33px, 0); }
+            30% { clip: rect(11px, 9999px, 76px, 0); }
+            40% { clip: rect(89px, 9999px, 15px, 0); }
+            50% { clip: rect(33px, 9999px, 56px, 0); }
+            60% { clip: rect(67px, 9999px, 22px, 0); }
+            70% { clip: rect(14px, 9999px, 89px, 0); }
+            80% { clip: rect(44px, 9999px, 45px, 0); }
+            90% { clip: rect(92px, 9999px, 12px, 0); }
+            100% { clip: rect(55px, 9999px, 78px, 0); }
+        }
+
+        .intro-loader {
+            width: 120px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .intro-loader::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: var(--secondary-color);
+            animation: loadBar 2s ease forwards;
+            box-shadow: 0 0 10px var(--secondary-color);
+        }
+        @keyframes loadBar { 0% { width: 0%; } 100% { width: 100%; } }
+
+        header {
+            background: rgba(15, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--text-color);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            letter-spacing: 2px;
+            animation: logoPulse 2s infinite alternate ease-in-out;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+            animation: neonShine 3s infinite linear;
+            display: inline-block;
+        }
+
+        @keyframes logoPulse {
+            0% { transform: scale(1); text-shadow: 0 0 8px var(--primary-color), 0 0 15px rgba(138, 43, 226, 0.6); }
+            100% { transform: scale(1.05); text-shadow: 0 0 15px var(--primary-color), 0 0 30px rgba(138, 43, 226, 0.9), 0 0 40px var(--secondary-color); }
+        }
+
+        @keyframes neonShine {
+            0%, 100% { text-shadow: 0 0 10px var(--secondary-color), 0 0 20px var(--secondary-color); filter: hue-rotate(0deg); }
+            50% { text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055; filter: hue-rotate(180deg); }
+        }
+
+        nav { display: flex; gap: 15px; align-items: center; }
+
+        .header-alert {
+            background: rgba(255, 0, 85, 0.2);
+            border: 1px solid var(--warning-color);
+            color: #ff4d88;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .cart-toggle-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+        
+        /* تأثير اهتزاز خفيف للسلة عند زيادة المنتجات */
+        .cart-pop {
+            animation: cartBump 0.3s ease-in-out;
+        }
+        @keyframes cartBump {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); border-color: var(--warning-color); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-count {
+            background: #ff0055;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 11px;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            box-shadow: 0 0 8px #ff0055;
+            transition: transform 0.2s ease;
+        }
+        
+        .badge-pop {
+            transform: scale(1.4);
+        }
+
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--text-color); }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            margin-top: 90px;
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+            background: rgba(15, 14, 26, 0.4);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 30%, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p { color: var(--text-muted); font-size: 16px; max-width: 800px; margin: 0 auto 15px auto; }
+
+        .search-container {
+            max-width: 500px;
+            margin: 15px auto 25px auto;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 14px 45px 14px 20px;
+            background: #0f0e1a;
+            border: 2px solid rgba(138,43,226,0.4);
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            outline: none;
+            transition: all 0.3s;
+            text-align: right;
+        }
+        .search-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 15px rgba(0,240,255,0.3);
+        }
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            font-size: 18px;
+        }
+
+        .marquee-alert {
+            background: var(--warning-color);
+            color: #fff;
+            font-weight: bold;
+            padding: 8px 0;
+            font-size: 14px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 15px rgba(255,0,85,0.3);
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+        .section-block {
+            background: rgba(15, 14, 26, 0.6);
+            border: 1px solid rgba(138,43,226,0.15);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin-bottom: 25px;
+            border-right: 5px solid var(--secondary-color);
+            padding-right: 15px;
+            text-shadow: 0 0 10px rgba(0,240,255,0.3);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #1f1f35;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 25px rgba(0,240,255,0.25);
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 220px;
+            background: #090912;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #1f1f35;
+        }
+
+        .product-img { width: 100%; height: 100%; object-fit: contain; padding: 8px; transition: transform 0.5s ease; }
+        .product-card:hover .product-img { transform: scale(1.08); }
+
+        .product-info { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 16px; margin-bottom: 10px; min-height: 20px; line-height: 1.3; }
+
+        .product-price { font-size: 16px; color: var(--secondary-color); font-weight: bold; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        
+        .product-alert-text { font-size: 13px; color: #ff0055; font-weight: bold; margin-bottom: 12px; background: rgba(255, 0, 85, 0.1); padding: 4px 8px; border-radius: 4px; border-right: 3px solid #ff0055; width: fit-content; }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        /* ستايل أيقونة السلة الطائرة (تم إبطاء السرعة وجعلها أيقونة فخمة) */
+        .flying-item {
+            position: fixed;
+            color: var(--secondary-color);
+            font-size: 24px;
+            z-index: 9999;
+            pointer-events: none;
+            /* تم زيادة المدة لـ 1.2 ثانية لتكون أبطأ وأوضح */
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 1;
+            filter: drop-shadow(0 0 8px var(--secondary-color));
+        }
+
+        .custom-section-btn {
+            display: block;
+            width: fit-content;
+            margin: 10px auto 0 auto;
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px dashed var(--secondary-color);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .custom-section-btn:hover { background: var(--secondary-color); color: #000; }
+
+        .admin-sub-section { background: #141424; padding: 20px; border-radius: 10px; margin-bottom: 25px; border: 1px solid #2d2d4f; }
+        .admin-sub-section h3 { margin-bottom: 15px; color: #fff; border-bottom: 1px solid #2d2d4f; padding-bottom: 5px; }
+        .admin-form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin-bottom: 20px; }
+        .admin-input, .admin-select { width: 100%; padding: 12px; background: #080710; border: 1px solid #2d2d4f; color: white; border-radius: 8px; font-size: 15px; }
+        
+        .code-box-container { margin-top: 20px; background: #05050a; border: 1px solid var(--secondary-color); padding: 15px; border-radius: 8px; }
+        .code-output { width: 100%; height: 180px; background: #000; color: #00ffcc; font-family: monospace; padding: 10px; border-radius: 6px; resize: none; border: 1px solid #222; }
+
+        .admin-btn { background: var(--primary-color); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .admin-btn:hover { background: var(--secondary-color); color: #000; }
+        
+        .admin-card-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .admin-delete-card-btn { background: #ff0055; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; flex: 1; }
+        .admin-edit-card-btn { background: #0072ce; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; flex: 1; }
+        .admin-delete-section-btn { background: #ff0055; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 15px; }
+
+        .orders-table { width: 100%; border-collapse: collapse; margin-top: 15px; color: white; }
+        .orders-table th, .orders-table td { border: 1px solid #2d2d4f; padding: 10px; text-align: center; }
+        .orders-table th { background: #0f0e1a; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
+        .modal-content { background: #003087; border-radius: 15px; max-width: 450px; width: 100%; padding: 25px; text-align: center; border: 3px solid #0072ce; position: relative; }
+        .close-modal { position: absolute; top: 12px; left: 15px; font-size: 24px; cursor: pointer; color: white; }
+        .ps-logo { font-size: 35px; margin-bottom: 10px; color: white; }
+        .modal-title { font-size: 20px; margin-bottom: 10px; color: white; }
+        
+        .store-warning-box { background: #ff0055; color: white; font-weight: bold; padding: 10px; border-radius: 6px; margin: 12px 0; font-size: 14px; border: 2px solid white; }
+        .store-input, .custom-textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 2px solid #0072ce; background: #fff; color: #333; font-size: 15px; font-weight: bold; text-align: center; }
+        .custom-textarea { resize: none; height: 100px; text-align: right; }
+        .pay-submit-btn { width: 100%; background: #0072ce; color: white; border: 2px solid white; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        .cart-item { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: right; }
+        .cart-item-info { flex-grow: 1; margin-right: 10px; }
+        .cart-item-qty { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+        .qty-btn { background: #0072ce; color: white; border: none; width: 22px; height: 22px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .remove-cart-btn { background: #ff0055; border: none; color: white; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+
+        footer { background: rgba(15, 14, 26, 0.9); padding: 25px; text-align: center; margin-top: 60px; border-top: 1px solid #1f1f35; }
+        .tiktok-link { display: inline-flex; align-items: center; gap: 10px; background: #000; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav { display: none; flex-direction: column; position: absolute; top: 70px; right: 0; width: 100%; background: var(--card-bg); padding: 20px; border-bottom: 2px solid var(--primary-color); }
+            nav.active { display: flex; }
+            .hero h1 { font-size: 28px; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="glitch-logo">متجر <span>FB</span></div>
+        <div class="intro-loader"></div>
+    </div>
+
+    <div id="main-store-page">
+        <header>
+            <div class="logo" id="secret-logo" onclick="countSecretClicks()">متجر <span>FB</span></div>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <nav id="nav-menu">
+                <button class="cart-toggle-btn" id="main-cart-btn-nav" onclick="openCartModal()">
+                    <i class="fas fa-shopping-basket"></i> السلة
+                    <span class="cart-count" id="cart-badge-count">0</span>
+                </button>
+                <div class="header-alert"><i class="fas fa-exclamation-triangle"></i> الدفع: ستور أمريكي فقط 🇺🇸</div>
+                <a id="nav-admin" onclick="showAdminPage()" style="display: none; background: #ff0055; color: white; font-weight: bold; padding: 8px 16px; border-radius: 8px; cursor: pointer;">الأدمن والمولد 🛠️</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>أقوى ملابس قراند 5 المهكرة والأندر</h1>
+            <p>تعديل احترافي، ألوان متناسقة، وسرعة في التنفيذ تضمن لك التميز داخل السيرفر</p>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="store-search-input" class="search-input" placeholder="ابحث عن خوذة، سروال، أو طقم مهكر..." oninput="filterStoreProducts()">
+            </div>
+
+            <div class="marquee-alert">⚠️ تنبيه هام جداً: المتجر يقبل الدفع عن طريق بطاقات بلايستيشن ستور الحساب الأمريكي فقط 🇺🇸</div>
+        </section>
+
+        <main class="container">
+            <div id="dynamic-sections-container"></div>
+        </main>
+    </div>
+
+    <div id="admin-page" style="display: none; padding-top: 100px;" class="container">
+        <button class="admin-btn" style="background:#555; margin-bottom:20px;" onclick="hideAdminPage()"><i class="fas fa-arrow-right"></i> العودة للمتجر</button>
+        <h2 class="section-title"><i class="fas fa-user-shield"></i> لوحة التحكم واستخراج كود الموقع الجديد</h2>
+        
+        <div class="admin-sub-section" style="border-color: var(--secondary-color);">
+            <h3><i class="fas fa-folder-plus" style="color: var(--secondary-color);"></i> 🆕 صنع قسم جديد باسم من اختيارك</h3>
+            <div class="admin-form" style="flex-direction: row; max-width: 600px;">
+                <input type="text" id="new-section-name-input" class="admin-input" placeholder="اكتب اسم القسم الجديد هنا">
+                <button class="admin-btn" style="background: var(--secondary-color); color:#000;" onclick="createNewCustomSection()"><i class="fas fa-plus"></i> تفعيل القسم</button>
+            </div>
+        </div>
+
+        <div class="admin-sub-section">
+            <h3><i class="fas fa-plus-circle"></i> إضافة طقم أو منتج جديد</h3>
+            <div class="admin-form">
+                <input type="text" id="new-item-title" class="admin-input" placeholder="اسم اللبس (اختياري)">
+                <input type="text" id="new-item-price" class="admin-input" placeholder="السعر بالرقم فقط (مثال: 10 أو 15)">
+                <input type="text" id="new-item-img" class="admin-input" placeholder="رابط صورة اللبس">
+                <input type="text" id="new-item-alert" class="admin-input" style="border-color:#ff0055;" placeholder="تنبيه خاص يظهر تحت اللبس (اختياري)">
+                
+                <label style="color:var(--text-muted); font-size:14px;">اختر القسم ليوضع داخله اللبس:</label>
+                <select id="new-item-category-select" class="admin-select"></select>
+                
+                <button class="admin-btn" onclick="addNewProduct()"><i class="fas fa-plus"></i> إضافة اللبس للمتجر</button>
+            </div>
+
+            <button class="admin-btn" style="background: #00f0ff; color: #000; width: 100%; font-size: 18px; margin-top: 10px;" onclick="generateNewHTMLCode()"><i class="fas fa-code"></i> 🔥 اضغط هنا لتوليد الكود الجديد للموقع 🔥</button>
+
+            <div class="code-box-container" id="code-output-container" style="display:none;">
+                <h4 style="color:var(--secondary-color); margin-bottom:10px;"><i class="fas fa-copy"></i> انسخ الكود الجديد واستبدله بملفك:</h4>
+                <textarea class="code-output" id="html-code-textarea" readonly onclick="this.select()"></textarea>
+                <button class="admin-btn" style="background:#0072ce; margin-top:10px;" onclick="copyGeneratedCode()">اضغط هنا لنسخ الكود تلقائياً</button>
+            </div>
+        </div>
+
+        <div class="admin-sub-section">
+            <h3><i class="fas fa-edit"></i> إدارة، تعديل وحذف الملابس الحالية</h3>
+            <div id="admin-products-management-grid" class="products-grid" style="margin-top: 15px;"></div>
+        </div>
+
+        <div class="admin-sub-section">
+            <h3><i class="fas fa-receipt"></i> سجل الطلبات والأكواد المستلمة</h3>
+            <div style="overflow-x: auto;">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>اسم المنتج/الطقم</th>
+                            <th>السعر الإجمالي</th>
+                            <th>كود الستور المستلم</th>
+                            <th>تاريخ الطلب</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-list-body"></tbody>
+                </table>
+            </div>
+            <button class="admin-btn" style="margin-top: 15px; background: #ff0055;" onclick="clearOrdersList()">تفريغ سجل الأكواد</button>
+        </div>
+    </div>
+
+    <div class="modal" id="edit-product-modal">
+        <div class="modal-content" style="background: #141424; border-color: var(--primary-color);">
+            <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            <div class="ps-logo" style="color: var(--primary-color);"><i class="fas fa-edit"></i></div>
+            <div class="modal-title" style="color: white;">تعديل بيانات المنتج</div>
+            <input type="hidden" id="edit-product-id">
+            <input type="text" class="store-input" id="edit-product-title" placeholder="اسم اللبس">
+            <input type="text" class="store-input" id="edit-product-price" placeholder="السعر بالرقم فقط">
+            <input type="text" class="store-input" id="edit-product-img" placeholder="رابط الصورة">
+            <input type="text" class="store-input" id="edit-product-alert" style="border-color:#ff0055;" placeholder="تنبيه خاص تحت اللبس (اختياري)">
+            <button class="pay-submit-btn" style="background: var(--primary-color); border:none;" onclick="saveProductEdits()">حفظ التعديلات الجدیدة</button>
+        </div>
+    </div>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content" style="background: #0f0e1a; border-color: var(--secondary-color); max-width: 500px;">
+            <span class="close-modal" onclick="closeCartModal()">&times;</span>
+            <div class="ps-logo" style="color: var(--secondary-color);"><i class="fas fa-shopping-cart"></i></div>
+            <div class="modal-title">سلة التسوق الخاصة بك</div>
+            
+            <div id="cart-items-container" style="max-height: 240px; overflow-y: auto; margin: 15px 0;"></div>
+
+            <div style="border-top: 1px solid #2d2d4f; padding-top: 15px; margin-top: 10px;">
+                <h3 style="color: white; margin-bottom: 15px;">إجمالي الحساب: <span id="cart-total-price" style="color: var(--secondary-color);">0</span>$ ستور أمريكي</h3>
+                <button class="pay-submit-btn" style="background: var(--secondary-color); color: #000; border: none; font-size: 16px;" onclick="openCartPayment()">💳 الانتقال لتأكيد الدفع وشراء السلة</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePayment()">&times;</span>
+            <div class="ps-logo"><i class="fab fa-playstation"></i></div>
+            <div class="modal-title" id="modal-item-name">شراء منتجات السلة</div>
+            <p style="color: #cbd5e1; margin-bottom: 5px;">الإجمالي المطلوب: <span id="modal-item-price">0</span>$ ستور</p>
+            <div class="store-warning-box">⚠️ يجب أن يكون كود الستور أمريكي فقط (USA 🇺🇸)</div>
+            <input type="text" class="store-input" id="card-code" placeholder="أدخل كود الستور هنا (12 رقم)">
+            <button class="pay-submit-btn" onclick="submitOrder()">تأكيد الكود وإرسال الطلب لـ الواتساب</button>
+        </div>
+    </div>
+
+    <div class="modal" id="custom-modal">
+        <div class="modal-content" style="background: #141424; border-color: var(--secondary-color);">
+            <span class="close-modal" onclick="closeCustomModal()">&times;</span>
+            <div class="ps-logo" style="color: var(--secondary-color);"><i class="fas fa-wand-magic-sparkles"></i></div>
+            <div class="modal-title">تصميم طقم خاص وحسب طلبك</div>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;" id="custom-section-name">القسم</p>
+            <div class="store-warning-box">⚠️ يجب أن يكون كود الستور أمريكي فقط (USA 🇺🇸)</div>
+            <textarea class="custom-textarea" id="custom-details" placeholder="اكتب هنا تفاصيل الطقم اللي تبيه.."></textarea>
+            <input type="text" class="store-input" id="custom-code" placeholder="أدخل كود الستور للدفع هنا">
+            <button class="pay-submit-btn" style="background: var(--secondary-color); color: #000; border: none;" onclick="submitCustomOrder()">إرسال طلب التخصيص</button>
+        </div>
+    </div>
+
+    <footer>
+        <a href="https://www.tiktok.com/@fb_gta51?is_from_webapp=1&sender_device=pc" target="_blank" class="tiktok-link"><i class="fab fa-tiktok"></i> تابعنا على حساب التيك توك الرسمي</a>
+        <p style="color: var(--text-muted); font-size: 14px;">&copy; 2026 متجر FB لخدمات قراند. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        const MY_PHONE = "96560315922";   
+        let currentCustomSection = "";
+        let clickCount = 0;
+        let lastClickTime = 0;
+        let userCart = [];
+
+        const defaultCategories = [
+            { id: "normal", name: "قسم السراويل النادرة" },
+            { id: "helmets", name: "قسم الخوذ الملونة" },
+            { id: "special", name: "قسم الأطقم الكاملة والحصرية 💎" },
+            { id: "offers", name: "عروض حصرية ولفترة محدودة 🔥" }
+        ];
+
+        const defaultProducts = [
+            { id: 1, title: "سروال الشورت الأبيض النادر والمهكر بالكامل", price: "10", img: "https://tse2.mm.bing.net/th/id/OIP.vXEPqAq2pxIYzi_aS2WIkgHaFj", category: "normal", alertText: "طلب قوي الحين! 🔥" },
+            { id: 2, title: "", price: "5", img: "https://placehold.co/400x300/14141f/00f0ff?text=Colored+Helmet", category: "helmets", alertText: "" }
+        ];
+
+        window.onload = function() {
+            setTimeout(() => {
+                const intro = document.getElementById('intro-screen');
+                if(intro) { intro.style.opacity = '0'; setTimeout(() => { intro.style.visibility = 'hidden'; }, 800); }
+            }, 1500);
+
+            if (!localStorage.getItem('fb_shop_categories')) {
+                localStorage.setItem('fb_shop_categories', JSON.stringify(defaultCategories));
+            }
+            if (!localStorage.getItem('fb_shop_products')) {
+                localStorage.setItem('fb_shop_products', JSON.stringify(defaultProducts));
+            }
+
+            renderStoreStructure();
+            loadOrdersToTable();
+            updateCartBadge();
+        };
+
+        function renderStoreStructure() {
+            const sectionsContainer = document.getElementById('dynamic-sections-container');
+            const selectDropdown = document.getElementById('new-item-category-select');
+            
+            let categories = JSON.parse(localStorage.getItem('fb_shop_categories')) || defaultCategories;
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || defaultProducts;
+
+            if(sectionsContainer) sectionsContainer.innerHTML = '';
+            if(selectDropdown) selectDropdown.innerHTML = '';
+
+            categories.forEach(cat => {
+                if(sectionsContainer) {
+                    sectionsContainer.innerHTML += `
+                        <div class="section-block" id="block-cat-${cat.id}">
+                            <h2 class="section-title">
+                                ${cat.name}
+                                ${['normal','helmets','special','offers'].includes(cat.id) ? '' : `<button class="admin-delete-section-btn" onclick="deleteCustomSection('${cat.id}')"><i class="fas fa-trash"></i> حذف هذا القسم</button>`}
+                            </h2>
+                            <div class="products-grid" id="grid-cat-${cat.id}"></div>
+                            <button class="custom-section-btn" onclick="openCustomModal('${cat.name}')"><i class="fas fa-magic"></i> خصص طلبك لهذا القسم</button>
+                        </div>
+                    `;
+                }
+                if(selectDropdown) {
+                    selectDropdown.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+                }
+            });
+
+            const adminGrid = document.getElementById('admin-products-management-grid');
+            if(adminGrid) adminGrid.innerHTML = '';
+
+            products.forEach(product => {
+                const gridTarget = document.getElementById(`grid-cat-${product.category}`);
+                
+                const displayTitle = product.title && product.title.trim() !== "" ? `<h3 class="product-title">${product.title}</h3>` : '';
+                const clickTitleName = product.title && product.title.trim() !== "" ? product.title : "طقم بدون اسم";
+                const displayAlert = product.alertText && product.alertText.trim() !== "" ? `<div class="product-alert-text"><i class="fas fa-bullhorn"></i> ${product.alertText}</div>` : '';
+                const priceClean = product.price.replace(/[^0-9]/g, '');
+
+                const cardHtml = `
+                    <div class="product-card" data-title="${clickTitleName}">
+                        <div class="product-img-container">
+                            <img src="${product.img}" alt="منتج" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            ${displayTitle}
+                            <div class="product-price"><i class="fab fa-playstation"></i> <span>${priceClean}$ ستور</span></div>
+                            ${displayAlert}
+                            <button class="buy-btn" onclick="addToCart(event, ${product.id}, '${clickTitleName}', ${priceClean})"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                        </div>
+                    </div>
+                `;
+
+                if (gridTarget) gridTarget.innerHTML += cardHtml;
+
+                if (adminGrid) {
+                    const matchedCat = categories.find(c => c.id === product.category);
+                    const catDisplayName = matchedCat ? matchedCat.name : "قسم مجهول";
+                    const adminDisplayTitle = product.title && product.title.trim() !== "" ? product.title : "(بدون اسم 🚫)";
+                    const adminAlertDisplay = product.alertText && product.alertText.trim() !== "" ? `<p style="color:#ff0055; font-size:12px; font-weight:bold; margin-top:3px;">تنبيه: ${product.alertText}</p>` : '';
+                    
+                    adminGrid.innerHTML += `
+                        <div class="product-card" style="border: 1px dashed #ff0055;">
+                            <div class="product-img-container" style="height:120px;">
+                                <img src="${product.img}" class="product-img">
+                            </div>
+                            <div class="product-info" style="padding:10px;">
+                                <span style="font-size:11px; background:#222; color:var(--secondary-color); padding:2px 6px; border-radius:4px; width:fit-content; margin-bottom:5px;">${catDisplayName}</span>
+                                <h4 style="font-size:13px; min-height:30px; color:white;">${adminDisplayTitle}</h4>
+                                <p style="color:var(--secondary-color); font-size:13px;">${priceClean}$</p>
+                                ${adminAlertDisplay}
+                                <div class="admin-card-actions">
+                                    <button class="admin-edit-card-btn" onclick="openEditModal(${product.id})"><i class="fas fa-edit"></i> تعديل</button>
+                                    <button class="admin-delete-card-btn" onclick="deleteProduct(${product.id})"><i class="fas fa-trash"></i> حذف</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function filterStoreProducts() {
+            const query = document.getElementById('store-search-input').value.toLowerCase().trim();
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || defaultProducts;
+            
+            products.forEach(p => {
+                const searchString = ((p.title || "") + " " + (p.alertText || "")).toLowerCase();
+                const matchedCards = document.querySelectorAll(`[onclick*="addToCart(event, ${p.id},"]`);
+                
+                matchedCards.forEach(cardBtn => {
+                    const fullCard = cardBtn.closest('.product-card');
+                    if (fullCard) {
+                        if (searchString.includes(query) || query === "") {
+                            fullCard.style.display = "flex";
+                        } else {
+                            fullCard.style.display = "none";
+                        }
+                    }
+                });
+            });
+        }
+
+        /* دالة الإضافة مع أنميشن "أيقونة السلة" وبسرعة أبطأ وانسيابية */
+        function addToCart(event, id, name, price) {
+            const cleanPrice = parseInt(price);
+            const existingItem = userCart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                userCart.push({ id: id, name: name, price: cleanPrice, qty: 1 });
+            }
+
+            const btn = event.currentTarget;
+            const cartBtn = document.getElementById('main-cart-btn-nav');
+            
+            if (btn && cartBtn) {
+                const btnRect = btn.getBoundingClientRect();
+                const cartRect = cartBtn.getBoundingClientRect();
+
+                // إنشاء عنصر طائر يحتوي على أيقونة السلة من FontAwesome
+                const flyer = document.createElement('div');
+                flyer.className = 'flying-item';
+                flyer.innerHTML = '<i class="fas fa-shopping-basket"></i>';
+                
+                // تحديد مكان البداية (فوق زر الإضافة مباشرة)
+                flyer.style.top = `${btnRect.top + (btnRect.height / 2) - 12}px`;
+                flyer.style.left = `${btnRect.left + (btnRect.width / 2) - 12}px`;
+                document.body.appendChild(flyer);
+
+                // حركة الطيران إلى السلة العلوية (أبطأ وناعمة)
+                setTimeout(() => {
+                    flyer.style.top = `${cartRect.top + (cartRect.height / 2) - 12}px`;
+                    flyer.style.left = `${cartRect.left + (cartRect.width / 2) - 12}px`;
+                    flyer.style.transform = 'scale(0.4) rotate(360deg)'; // تصغير مع لفة خفيفة فخمة
+                    flyer.style.opacity = '0.1';
+                }, 50);
+
+                // تنظيف العنصر بعد انتهاء الأنميشن (تمت زيادة الوقت ليطابق التعديل الجديد)
+                setTimeout(() => {
+                    flyer.remove();
+                    updateCartBadge();
+                    
+                    // تأثير اهتزاز لزر السلة عشان يعطي انطباع بالوصول
+                    cartBtn.classList.add('cart-pop');
+                    setTimeout(() => cartBtn.classList.remove('cart-pop'), 300);
+                }, 1250); // متناسق مع الـ 1.2 ثانية بالـ CSS
+            } else {
+                updateCartBadge();
+            }
+        }
+
+        function updateCartBadge() {
+            const totalQty = userCart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge-count');
+            badge.innerText = totalQty;
+            
+            badge.classList.add('badge-pop');
+            setTimeout(() => badge.classList.remove('badge-pop'), 200);
+        }
+
+        function openCartModal() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (userCart.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding: 20px 0;">السلة فاضية حالياً يا غالي 🛒</p>`;
+                document.getElementById('cart-total-price').innerText = '0';
+                document.getElementById('cart-modal').style.display = 'flex';
+                return;
+            }
+
+            let totalPrice = 0;
+            userCart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                totalPrice += itemTotal;
+
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4 style="color: white; font-size:15px;">${item.name}</h4>
+                            <p style="color: var(--secondary-color); font-size:13px;">${item.price}$ X ${item.qty} = ${itemTotal}$</p>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span style="color:white; font-weight:bold; padding:0 5px;">${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-cart-btn" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('cart-total-price').innerText = totalPrice;
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
+
+        function changeQty(id, amount) {
+            const item = userCart.find(i => i.id === id);
+            if (item) {
+                item.qty += amount;
+                if (item.qty <= 0) {
+                    removeFromCart(id);
+                    return;
+                }
+            }
+            updateCartBadge();
+            openCartModal();
+        }
+
+        function removeFromCart(id) {
+            userCart = userCart.filter(i => i.id !== id);
+            updateCartBadge();
+            openCartModal();
+        }
+
+        function closeCartModal() { document.getElementById('cart-modal').style.display = 'none'; }
+
+        function openCartPayment() {
+            if (userCart.length === 0) { alert("ضف ملابس للسلة أول يا حُب!"); return; }
+            
+            const totalPrice = document.getElementById('cart-total-price').innerText;
+            let itemsNames = userCart.map(i => `${i.name} (عدد: ${i.qty})`).join(' + ');
+
+            document.getElementById('modal-item-name').innerText = itemsNames;
+            document.getElementById('modal-item-price').innerText = totalPrice;
+            
+            closeCartModal();
+            document.getElementById('payment-modal').style.display = 'flex';
+        }
+
+        function openEditModal(id) {
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || [];
+            let item = products.find(p => p.id === id);
+            if(!item) return;
+
+            document.getElementById('edit-product-id').value = item.id;
+            document.getElementById('edit-product-title').value = item.title || '';
+            document.getElementById('edit-product-price').value = item.price || '';
+            document.getElementById('edit-product-img').value = item.img || '';
+            document.getElementById('edit-product-alert').value = item.alertText || '';
+            document.getElementById('edit-product-modal').style.display = 'flex';
+        }
+
+        function closeEditModal() { document.getElementById('edit-product-modal').style.display = 'none'; }
+
+        function saveProductEdits() {
+            const id = parseInt(document.getElementById('edit-product-id').value);
+            const title = document.getElementById('edit-product-title').value.trim();
+            const price = document.getElementById('edit-product-price').value.trim().replace(/[^0-9]/g, '');
+            const img = document.getElementById('edit-product-img').value.trim();
+            const alertText = document.getElementById('edit-product-alert').value.trim();
+
+            if(!price || !img) { alert("السعر ورابط الصورة ضروريين يا غالي!"); return; }
+
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || [];
+            let index = products.findIndex(p => p.id === id);
+            
+            if(index !== -1) {
+                products[index].title = title;
+                products[index].price = price;
+                products[index].img = img;
+                products[index].alertText = alertText;
+                localStorage.setItem('fb_shop_products', JSON.stringify(products));
+                renderStoreStructure();
+                closeEditModal();
+                alert("✅ تم التعديل بنجاح! اضغط توليد الكود لحفظ التغيير بملفك.");
+            }
+        }
+
+        function createNewCustomSection() {
+            const sectionNameInput = document.getElementById('new-section-name-input');
+            const name = sectionNameInput.value.trim();
+            if(!name) { alert("اكتب اسم القسم أول يا غالي!"); return; }
+
+            let categories = JSON.parse(localStorage.getItem('fb_shop_categories')) || [];
+            const newCatId = "custom_" + Math.random().toString(36).substring(2, 9);
+
+            categories.push({ id: newCatId, name: name });
+            localStorage.setItem('fb_shop_categories', JSON.stringify(categories));
+            
+            sectionNameInput.value = '';
+            renderStoreStructure();
+            alert(`✅ تم إنشاء قسم "${name}" بنجاح!`);
+        }
+
+        function deleteCustomSection(catId) {
+            if(!confirm("إذا حذفت القسم بتنحذف كل الملابس اللي داخله، متأكد؟")) return;
+            let categories = JSON.parse(localStorage.getItem('fb_shop_categories')) || [];
+            categories = categories.filter(c => c.id !== catId);
+            localStorage.setItem('fb_shop_categories', JSON.stringify(categories));
+
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || [];
+            products = products.filter(p => p.category !== catId);
+            localStorage.setItem('fb_shop_products', JSON.stringify(products));
+            renderStoreStructure();
+        }
+
+        function addNewProduct() {
+            const title = document.getElementById('new-item-title').value.trim();
+            const price = document.getElementById('new-item-price').value.trim().replace(/[^0-9]/g, '');
+            const img = document.getElementById('new-item-img').value.trim();
+            const alertText = document.getElementById('new-item-alert').value.trim();
+            const category = document.getElementById('new-item-category-select').value;
+
+            if (!price || !img) { alert("السعر والصورة لازم تعبيهم بارقام صحيحة!"); return; }
+
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || [];
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+
+            products.push({ id: newId, title: title, price: price, img: img, category: category, alertText: alertText });
+            localStorage.setItem('fb_shop_products', JSON.stringify(products));
+
+            document.getElementById('new-item-title').value = '';
+            document.getElementById('new-item-price').value = '';
+            document.getElementById('new-item-img').value = '';
+            document.getElementById('new-item-alert').value = '';
+
+            renderStoreStructure();
+            alert("✅ ممتاز، ضفنا المنتج بنجاح!");
+        }
+
+        function deleteProduct(id) {
+            if(!confirm("متأكد تبي تحذف هذا اللبس؟")) return;
+            let products = JSON.parse(localStorage.getItem('fb_shop_products')) || [];
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('fb_shop_products', JSON.stringify(products));
+            renderStoreStructure();
+        }
+
+        function generateNewHTMLCode() {
+            let currentProducts = localStorage.getItem('fb_shop_products') || JSON.stringify(defaultProducts);
+            let currentCategories = localStorage.getItem('fb_shop_categories') || JSON.stringify(defaultCategories);
+            let fullSource = document.documentElement.outerHTML;
+            
+            let updatedCode = fullSource.replace(
+                /const defaultProducts = \[[\s\S]*?\];/,
+                `const defaultProducts = ${currentProducts};`
+            ).replace(
+                /const defaultCategories = \[[\s\S]*?\];/,
+                `const defaultCategories = ${currentCategories};`
+            );
+
+            var parser = new DOMParser();
+            var doc = parser.parseFromString(updatedCode, 'text/html');
+            
+            if(doc.getElementById('admin-page')) doc.getElementById('admin-page').style.display = 'none';
+            if(doc.getElementById('main-store-page')) doc.getElementById('main-store-page').style.display = 'block';
+            if(doc.getElementById('nav-admin')) doc.getElementById('nav-admin').style.display = 'none';
+            if(doc.getElementById('intro-screen')) {
+                doc.getElementById('intro-screen').style.opacity = '1';
+                doc.getElementById('intro-screen').style.visibility = 'visible';
+            }
+
+            document.getElementById('html-code-textarea').value = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+            document.getElementById('code-output-container').style.display = 'block';
+            document.getElementById('code-output-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyGeneratedCode() {
+            const textarea = document.getElementById('html-code-textarea');
+            textarea.select();
+            document.execCommand('copy');
+            alert("📋 تم نسخ الكود الجديد كلياً مع السلة والبحث! استبدله الحين وادعس.");
+        }
+
+        function countSecretClicks() {
+            const currentTime = new Date().getTime();
+            if (currentTime - lastClickTime > 3000) clickCount = 0;
+            clickCount++;
+            lastClickTime = currentTime;
+            
+            if (clickCount === 10) {
+                clickCount = 0;
+                const passwordInput = prompt("🔑 باسوورد لوحة التحكم:");
+                if (passwordInput === "Fofo1982") {
+                    document.getElementById('nav-admin').style.display = 'block';
+                    showAdminPage();
+                } else if (passwordInput !== null) {
+                    alert("❌ باسوورد خطأ!");
+                }
+            }
+        }
+
+        function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }
+        
+        function showAdminPage() {
+            document.getElementById('main-store-page').style.display = 'none';
+            document.getElementById('admin-page').style.display = 'block';
+            document.getElementById('nav-menu').classList.remove('active');
+            renderStoreStructure();
+        }
+        function hideAdminPage() {
+            document.getElementById('admin-page').style.display = 'none';
+            document.getElementById('main-store-page').style.display = 'block';
+        }
+
+        function closePayment() { document.getElementById('payment-modal').style.display = 'none'; }
+
+        function openCustomModal(sectionName) {
+            currentCustomSection = sectionName || "طلب طقم خاص";
+            document.getElementById('custom-section-name').innerText = "تابع لقسم: " + currentCustomSection;
+            document.getElementById('custom-modal').style.display = 'flex';
+        }
+        function closeCustomModal() { document.getElementById('custom-modal').style.display = 'none'; }
+
+        function submitOrder() {
+            const codeInput = document.getElementById('card-code').value.trim();
+            const itemName = document.getElementById('modal-item-name').innerText;
+            const itemPrice = document.getElementById('modal-item-price').innerText;
+            if (codeInput === "" || codeInput.length < 5) { alert("الرجاء إدخال كود صحيح!"); return; }
+
+            let savedOrders = JSON.parse(localStorage.getItem('fb_shop_orders')) || [];
+            savedOrders.push({ title: itemName, price: itemPrice + "$", code: codeInput, time: new Date().toLocaleString('ar-EG') });
+            localStorage.setItem('fb_shop_orders', JSON.stringify(savedOrders));
+            loadOrdersToTable();
+
+            const msg = `أهلاً متجر FB 💸%0Aلقد قمت بشراء سلة المنتجات التالية:%0A*${itemName}*%0A%0Aالإجمالي: *${itemPrice}$ ستور أمريكي 🇺🇸*%0Aكود الستور المستلم: *${codeInput}*`;
+            
+            userCart = [];
+            updateCartBadge();
+            closePayment();
+            window.open(`https://api.whatsapp.com/send?phone=${MY_PHONE}&text=${msg}`, '_blank');
+        }
+
+        function submitCustomOrder() {
+            const details = document.getElementById('custom-details').value.trim();
+            const code = document.getElementById('custom-code').value.trim();
+            if (!details || !code) { alert("عبّي البيانات أول!"); return; }
+
+            let savedOrders = JSON.parse(localStorage.getItem('fb_shop_orders')) || [];
+            savedOrders.push({ title: `طلب مخصص (${currentCustomSection})`, price: "حسب التخصيص", code: `الكود: ${code} | التفاصيل: ${details}`, time: new Date().toLocaleString('ar-EG') });
+            localStorage.setItem('fb_shop_orders', JSON.stringify(savedOrders));
+            loadOrdersToTable();
+
+            const msg = `🛠️ *طلب طقم مخصص جديد (ستور أمريكي 🇺🇸)* 🔥%0A%0A*القسم:* ${currentCustomSection}%0A*التفاصيل المطلوبة:*%0A${details}%0A%0A*كود الستور الأمريكي:*%0A${code}`;
+            closeCustomModal();
+            window.open(`https://api.whatsapp.com/send?phone=${MY_PHONE}&text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function loadOrdersToTable() {
+            const body = document.getElementById('orders-list-body');
+            if(!body) return; body.innerHTML = '';
+            let savedOrders = JSON.parse(localStorage.getItem('fb_shop_orders')) || [];
+            if (savedOrders.length === 0) {
+                body.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted);">لا توجد طلبات حالياً</td></tr>`;
+                return;
+            }
+            savedOrders.reverse().forEach(order => {
+                body.innerHTML += `<tr><td style="color:var(--secondary-color); font-weight:bold; font-size:13px; max-width:200px; white-space: normal;">${order.title}</td><td>${order.price}</td><td style="color:#00f0ff; font-family:monospace; font-size:15px;">${order.code}</td><td style="color:var(--text-muted); font-size:13px;">${order.time}</td></tr>`;
+            });
+        }
+
+        function clearOrdersList() {
+            if (confirm("تفريغ السجل؟")) { localStorage.removeItem('fb_shop_orders'); loadOrdersToTable(); }
+        }
+    </script>
+</body>
+</html>
